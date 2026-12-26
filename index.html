@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>С Новым 2027 годом!</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #07152c;
+        color: #fff;
+        font-family: 'Nunito', sans-serif;
+      }
+
+      #scene {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+      }
+
+      #scene canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 25px 15px 20px;
+        background: linear-gradient(
+          180deg,
+          rgba(3, 10, 26, 0.42),
+          transparent 30%,
+          transparent 65%,
+          rgba(3, 10, 26, 0.55)
+        );
+      }
+
+      .top {
+        color: #ffdf9b;
+        font-size: 12px;
+        letter-spacing: 5px;
+        margin-top: 5px;
+        text-shadow: 0 0 15px #ffc45d;
+      }
+
+      h1 {
+        font-family: 'Marck Script', cursive;
+        font-size: clamp(43px, 8vw, 88px);
+        font-weight: 400;
+        line-height: 1.15;
+        margin: 8px 0 4px;
+        color: #ffe5a0;
+        text-shadow:
+          0 0 12px #ffc45a,
+          0 0 35px #ffbd4d88,
+          0 4px 15px #000;
+        animation: appear 2s both;
+      }
+
+      .subtitle {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: #f8e9c8;
+      }
+
+      .message {
+        margin-top: auto;
+        margin-bottom: 93px;
+        width: min(550px, 95%);
+        padding: 21px 24px;
+        border: 1px solid #eacb8180;
+        border-radius: 20px;
+        background: rgba(5, 16, 37, 0.62);
+        backdrop-filter: blur(12px);
+        box-shadow:
+          0 0 35px #e6b85b19,
+          inset 0 0 20px #ffffff08;
+      }
+
+      .message p {
+        font-size: clamp(14px, 2.5vw, 18px);
+        line-height: 1.8;
+        white-space: pre-line;
+        margin: 0;
+        color: #fff6e5;
+      }
+
+      .signature {
+        font-family: 'Marck Script', cursive;
+        font-size: 25px;
+        color: #ffda8b;
+        margin-top: 10px;
+      }
+
+      .controls {
+        position: fixed;
+        z-index: 5;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 0 10px;
+      }
+
+      button {
+        border: 1px solid #ffe3a2;
+        border-radius: 40px;
+        padding: 12px 22px;
+        background: linear-gradient(135deg, #fff0bb, #d9a64c);
+        color: #432b0c;
+        font-family: 'Nunito', sans-serif;
+        font-weight: 800;
+        font-size: 13px;
+        cursor: pointer;
+        box-shadow: 0 0 20px #ffc75b55;
+        transition: 0.3s;
+        white-space: nowrap;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 35px #ffc75b99;
+      }
+
+      .hint {
+        position: fixed;
+        bottom: 76px;
+        z-index: 4;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: #fff1d0;
+        font-size: 10px;
+        letter-spacing: 2px;
+        pointer-events: none;
+        opacity: 0.8;
+      }
+
+      #loading {
+        position: fixed;
+        z-index: 10;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+        background: #07152c;
+        color: #ffe2a0;
+        text-align: center;
+        transition: opacity 0.8s;
+      }
+
+      .loader-star {
+        font-size: 48px;
+        animation: glow 1.5s infinite alternate;
+      }
+
+      .loader-text {
+        font-size: 13px;
+        letter-spacing: 3px;
+      }
+
+      .loader-bar {
+        width: 180px;
+        height: 3px;
+        background: #ffffff22;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .loader-bar:after {
+        content: '';
+        display: block;
+        width: 40%;
+        height: 100%;
+        background: #ffdc8a;
+        animation: loading 1.2s infinite;
+      }
+
+      #status {
+        font-size: 11px;
+        color: #c8b994;
+      }
+
+      @keyframes loading {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(300%);
+        }
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px #ffc45d;
+        }
+        to {
+          text-shadow: 0 0 35px #ffe7a0;
+        }
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(-25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .overlay {
+          padding-top: 17px;
+        }
+        .top {
+          font-size: 10px;
+          letter-spacing: 3px;
+        }
+        h1 {
+          font-size: clamp(39px, 10vw, 62px);
+        }
+        .subtitle {
+          font-size: 9px;
+          letter-spacing: 2px;
+        }
+        .message {
+          padding: 14px 14px;
+          margin-bottom: 90px;
+        }
+        .message p {
+          font-size: 13px;
+          line-height: 1.65;
+        }
+        .signature {
+          font-size: 21px;
+        }
+        button {
+          padding: 12px 15px;
+          font-size: 12px;
+        }
+        .hint {
+          font-size: 9px;
+          bottom: 72px;
+        }
+      }
+
+      @media (max-height: 650px) {
+        .overlay {
+          padding-top: 8px;
+        }
+        h1 {
+          font-size: clamp(36px, 6vw, 58px);
+        }
+        .message {
+          padding: 10px 15px;
+          margin-bottom: 78px;
+        }
+        .message p {
+          font-size: 13px;
+          line-height: 1.5;
+        }
+        .signature {
+          font-size: 20px;
+          margin-top: 5px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="scene"></div>
+
+    <div id="loading">
+      <div class="loader-star">✦</div>
+      <div class="loader-text">ГОТОВИМ НОВОГОДНЕЕ ВОЛШЕБСТВО</div>
+      <div class="loader-bar"></div>
+      <div id="status">Загружаем настоящую новогоднюю ёлку...</div>
+    </div>
+
+    <div class="overlay">
+      <div class="top">✦ ВОЛШЕБНАЯ НОВОГОДНЯЯ НОЧЬ ✦</div>
+
+      <h1>С Новым 2027 годом!</h1>
+
+      <div class="subtitle">СЧАСТЬЯ • ЛЮБВИ • ВОЛШЕБСТВА</div>
+
+      <div class="message">
+        <p id="text"></p>
+        <div class="signature">С теплом и наилучшими пожеланиями!</div>
+      </div>
+    </div>
+
+    <div class="hint">✧ ПОВЕРНИ ЁЛКУ МЫШКОЙ И НАЖМИ НА НЕБО ДЛЯ САЛЮТА ✧</div>
+
+    <div class="controls">
+      <button id="wish">✨ Загадай желание</button>
+      <button id="music">♫ Включить музыку</button>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+        }
+      }
+    </script>
+
+    <script type="module">
+      import * as THREE from 'three';
+
+      import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+      import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
+
+      import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+
+      // ======================================
+      // НАСТРОЙКИ
+      // ======================================
+
+      const container = document.getElementById('scene');
+      const loading = document.getElementById('loading');
+      const status = document.getElementById('status');
+
+      const scene = new THREE.Scene();
+
+      scene.background = new THREE.Color(0x07152c);
+      scene.fog = new THREE.FogExp2(0x07152c, 0.018);
+
+      const camera = new THREE.PerspectiveCamera(
+        43,
+        innerWidth / innerHeight,
+        0.1,
+        150,
+      );
+
+      camera.position.set(0, 4.5, 19);
+      camera.lookAt(0, 4, 0);
+
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: false,
+        powerPreference: 'high-performance',
+      });
+
+      renderer.setSize(innerWidth, innerHeight);
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.3;
+
+      container.appendChild(renderer.domElement);
+
+      // ======================================
+      // ОСВЕЩЕНИЕ
+      // ======================================
+
+      scene.add(new THREE.HemisphereLight(0xc3dcff, 0x182b1e, 2));
+
+      const moon = new THREE.DirectionalLight(0xc4d8ff, 2.2);
+
+      moon.position.set(-6, 12, 8);
+      scene.add(moon);
+
+      const warm = new THREE.PointLight(0xffc15d, 85, 24);
+
+      warm.position.set(4, 7, 5);
+      scene.add(warm);
+
+      const green = new THREE.PointLight(0x19a96c, 35, 20);
+
+      green.position.set(-5, 3, -3);
+      scene.add(green);
+
+      // ======================================
+      // ЗВЁЗДНОЕ НЕБО
+      // ======================================
+
+      const starsGeometry = new THREE.BufferGeometry();
+      const starPositions = [];
+
+      for (let i = 0; i < 1200; i++) {
+        starPositions.push(
+          (Math.random() - 0.5) * 65,
+          Math.random() * 35,
+          (Math.random() - 0.5) * 45,
+        );
+      }
+
+      starsGeometry.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute(starPositions, 3),
+      );
+
+      const stars = new THREE.Points(
+        starsGeometry,
+        new THREE.PointsMaterial({
+          color: 0xffe6b0,
+          size: 0.055,
+          transparent: true,
+          opacity: 0.8,
+        }),
+      );
+
+      scene.add(stars);
+
+      // ======================================
+      // НАСТОЯЩАЯ 3D-ЁЛКА
+      // ======================================
+
+      const tree = new THREE.Group();
+      scene.add(tree);
+
+      let treeLoaded = false;
+
+      const ktx2Loader = new KTX2Loader();
+
+      ktx2Loader
+        .setTranscoderPath(
+          'https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/basis/',
+        )
+        .detectSupport(renderer);
+
+      const loader = new GLTFLoader();
+
+      loader.setKTX2Loader(ktx2Loader).setMeshoptDecoder(MeshoptDecoder);
+
+      const TREE_URL = 'https://tevy.dev/models/christmas-tree/v1/lod0.glb';
+
+      loader.load(
+        TREE_URL,
+
+        (gltf) => {
+          const model = gltf.scene;
+
+          // Определяем размеры модели
+
+          const box = new THREE.Box3().setFromObject(model);
+
+          const size = box.getSize(new THREE.Vector3());
+
+          const center = box.getCenter(new THREE.Vector3());
+
+          // Центрируем модель
+
+          model.position.set(-center.x, -box.min.y, -center.z);
+
+          // Создаём контейнер модели
+
+          const wrapper = new THREE.Group();
+
+          wrapper.add(model);
+
+          // Реальный размер ели
+
+          const targetHeight = 8.2;
+
+          const scale = targetHeight / size.y;
+
+          wrapper.scale.setScalar(scale);
+
+          // Тени
+
+          model.traverse((child) => {
+            if (child.isMesh) {
+              child.castShadow = true;
+              child.receiveShadow = true;
+            }
+          });
+
+          tree.add(wrapper);
+
+          treeLoaded = true;
+
+          status.textContent = 'Ёлка готова! Приятного праздника!';
+
+          setTimeout(() => {
+            loading.style.opacity = '0';
+
+            setTimeout(() => {
+              loading.style.display = 'none';
+            }, 900);
+          }, 400);
+
+          console.log('Реальная 3D-ёлка загружена!');
+        },
+
+        (progress) => {
+          if (progress.total) {
+            const percent = Math.round(
+              (progress.loaded / progress.total) * 100,
+            );
+
+            status.textContent = 'Загружаем ёлку: ' + percent + '%';
+          }
+        },
+
+        (error) => {
+          console.error('Ошибка загрузки модели:', error);
+
+          status.textContent =
+            'Не удалось загрузить модель. Проверь интернет и обнови страницу.';
+        },
+      );
+
+      // ======================================
+      // ЗЕМЛЯ
+      // ======================================
+
+      const ground = new THREE.Mesh(
+        new THREE.CircleGeometry(80, 64),
+        new THREE.MeshStandardMaterial({
+          color: 0x152b49,
+          roughness: 0.95,
+        }),
+      );
+
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -0.12;
+      ground.receiveShadow = true;
+
+      scene.add(ground);
+
+      // Снежное сияние под ёлкой
+
+      const groundGlow = new THREE.Mesh(
+        new THREE.CircleGeometry(5, 64),
+        new THREE.MeshBasicMaterial({
+          color: 0x4c9fca,
+          transparent: true,
+          opacity: 0.12,
+          depthWrite: false,
+        }),
+      );
+
+      groundGlow.rotation.x = -Math.PI / 2;
+      groundGlow.position.y = -0.09;
+
+      scene.add(groundGlow);
+
+      // ======================================
+      // ПОДАРКИ
+      // ======================================
+
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf4c55f,
+        metalness: 0.8,
+        roughness: 0.2,
+      });
+
+      function createGift(x, z, color, size) {
+        const group = new THREE.Group();
+
+        const material = new THREE.MeshStandardMaterial({
+          color,
+          metalness: 0.25,
+          roughness: 0.3,
+        });
+
+        const box = new THREE.Mesh(
+          new THREE.BoxGeometry(size, size * 0.8, size),
+          material,
+        );
+
+        box.position.y = size * 0.4;
+        box.castShadow = true;
+
+        group.add(box);
+
+        const ribbon1 = new THREE.Mesh(
+          new THREE.BoxGeometry(size * 0.13, size * 0.83, size * 1.01),
+          goldMat,
+        );
+
+        ribbon1.position.y = size * 0.4;
+        group.add(ribbon1);
+
+        const ribbon2 = new THREE.Mesh(
+          new THREE.BoxGeometry(size * 1.01, size * 0.83, size * 0.13),
+          goldMat,
+        );
+
+        ribbon2.position.y = size * 0.4;
+        group.add(ribbon2);
+
+        const lid = new THREE.Mesh(
+          new THREE.BoxGeometry(size * 1.08, size * 0.13, size * 1.08),
+          goldMat,
+        );
+
+        lid.position.y = size * 0.84;
+        group.add(lid);
+
+        group.position.set(x, 0, z);
+
+        scene.add(group);
+
+        return group;
+      }
+
+      const gifts = [
+        createGift(-2.6, 0.6, 0xa91e39, 1.3),
+        createGift(2.5, 0.4, 0x174d8a, 1.4),
+        createGift(0, 1.4, 0xc99435, 1),
+        createGift(-1.5, 1.8, 0x17633f, 0.8),
+      ];
+
+      // ======================================
+      // ПАДАЮЩИЙ СНЕГ
+      // ======================================
+
+      const snowCount = 1800;
+
+      const snowGeometry = new THREE.BufferGeometry();
+
+      const snowPositions = new Float32Array(snowCount * 3);
+
+      const snowSpeeds = [];
+
+      for (let i = 0; i < snowCount; i++) {
+        snowPositions[i * 3] = (Math.random() - 0.5) * 35;
+
+        snowPositions[i * 3 + 1] = Math.random() * 22;
+
+        snowPositions[i * 3 + 2] = (Math.random() - 0.5) * 25;
+
+        snowSpeeds.push(0.5 + Math.random() * 1.8);
+      }
+
+      snowGeometry.setAttribute(
+        'position',
+        new THREE.BufferAttribute(snowPositions, 3),
+      );
+
+      const snow = new THREE.Points(
+        snowGeometry,
+        new THREE.PointsMaterial({
+          color: 0xffffff,
+          size: 0.085,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+        }),
+      );
+
+      scene.add(snow);
+
+      // ======================================
+      // 3D САЛЮТЫ
+      // ======================================
+
+      const fireworks = [];
+
+      function createFirework(position) {
+        const count = 140;
+
+        const color = new THREE.Color().setHSL(Math.random(), 1, 0.65);
+
+        const geometry = new THREE.BufferGeometry();
+
+        const positions = new Float32Array(count * 3);
+
+        const velocities = [];
+
+        for (let i = 0; i < count; i++) {
+          positions[i * 3] = position.x;
+          positions[i * 3 + 1] = position.y;
+          positions[i * 3 + 2] = position.z;
+
+          const direction = new THREE.Vector3(
+            Math.random() * 2 - 1,
+            Math.random() * 2 - 1,
+            Math.random() * 2 - 1,
+          ).normalize();
+
+          velocities.push(direction.multiplyScalar(1.2 + Math.random() * 3));
+        }
+
+        geometry.setAttribute(
+          'position',
+          new THREE.BufferAttribute(positions, 3),
+        );
+
+        const material = new THREE.PointsMaterial({
+          color,
+          size: 0.12,
+          transparent: true,
+          opacity: 1,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+
+        const points = new THREE.Points(geometry, material);
+
+        scene.add(points);
+
+        fireworks.push({
+          points,
+          velocities,
+          life: 1,
+        });
+      }
+
+      function updateFireworks(delta) {
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const fw = fireworks[i];
+
+          const positions = fw.points.geometry.attributes.position.array;
+
+          for (let j = 0; j < fw.velocities.length; j++) {
+            const v = fw.velocities[j];
+
+            positions[j * 3] += v.x * delta;
+            positions[j * 3 + 1] += v.y * delta;
+            positions[j * 3 + 2] += v.z * delta;
+
+            v.y -= 1.4 * delta;
+            v.multiplyScalar(0.99);
+          }
+
+          fw.points.geometry.attributes.position.needsUpdate = true;
+
+          fw.life -= delta * 0.45;
+
+          fw.points.material.opacity = Math.max(0, fw.life);
+
+          if (fw.life <= 0) {
+            scene.remove(fw.points);
+
+            fw.points.geometry.dispose();
+            fw.points.material.dispose();
+
+            fireworks.splice(i, 1);
+          }
+        }
+      }
+
+      // ======================================
+      // САЛЮТ ПО КЛИКУ
+      // ======================================
+
+      let pointerStart = null;
+
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        pointerStart = {
+          x: e.clientX,
+          y: e.clientY,
+          time: performance.now(),
+        };
+      });
+
+      renderer.domElement.addEventListener('pointerup', (e) => {
+        if (!pointerStart) return;
+
+        const dx = e.clientX - pointerStart.x;
+        const dy = e.clientY - pointerStart.y;
+
+        if (Math.hypot(dx, dy) < 6) {
+          const mouse = new THREE.Vector2(
+            (e.clientX / innerWidth) * 2 - 1,
+            -(e.clientY / innerHeight) * 2 + 1,
+          );
+
+          const raycaster = new THREE.Raycaster();
+
+          raycaster.setFromCamera(mouse, camera);
+
+          const position = raycaster.ray.origin
+            .clone()
+            .addScaledVector(raycaster.ray.direction, 13);
+
+          createFirework(position);
+        }
+
+        pointerStart = null;
+      });
+
+      // ======================================
+      // ВРАЩЕНИЕ ЁЛКИ
+      // ======================================
+
+      let dragging = false;
+      let previousX = 0;
+      let targetRotation = 0;
+
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        previousX = e.clientX;
+      });
+
+      addEventListener('pointerup', () => {
+        dragging = false;
+      });
+
+      renderer.domElement.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+
+        const dx = e.clientX - previousX;
+
+        targetRotation += dx * 0.006;
+
+        previousX = e.clientX;
+      });
+
+      // ======================================
+      // ЗАГАДАТЬ ЖЕЛАНИЕ
+      // ======================================
+
+      document.getElementById('wish').addEventListener('click', () => {
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            createFirework(
+              new THREE.Vector3(
+                (Math.random() - 0.5) * 12,
+                5 + Math.random() * 6,
+                -3,
+              ),
+            );
+          }, i * 350);
+        }
+
+        const button = document.getElementById('wish');
+
+        button.textContent = '💫 Пусть желание сбудется!';
+
+        setTimeout(() => {
+          button.textContent = '✨ Загадай желание';
+        }, 3500);
+      });
+
+      // ======================================
+      // ПОЗДРАВЛЕНИЕ
+      // ======================================
+
+      const TEXT =
+        'Пусть в новом году в доме будет тепло, а рядом — близкие люди.\n\n' +
+        'Желаю здоровья, удачи и радости каждый день.\n\n' +
+        'Пусть мечты сбываются, а хорошие новости приходят чаще плохих!';
+
+      const textElement = document.getElementById('text');
+
+      let letter = 0;
+
+      function typeText() {
+        textElement.textContent = TEXT.slice(0, letter++);
+
+        if (letter <= TEXT.length) {
+          setTimeout(typeText, '.!\n'.includes(TEXT[letter - 2]) ? 350 : 35);
+        }
+      }
+
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        textElement.textContent = TEXT;
+      } else {
+        setTimeout(typeText, 1200);
+      }
+
+      // ======================================
+      // НОВОГОДНЯЯ МУЗЫКА
+      // ======================================
+
+      const music = new Audio('./1226.MP3');
+      music.loop = true;
+      music.preload = 'auto';
+
+      document.getElementById('music').addEventListener('click', async () => {
+        if (music.paused) {
+          try {
+            await music.play();
+            document.getElementById('music').textContent = '♫ Выключить музыку';
+          } catch (error) {
+            console.error('Не удалось включить музыку:', error);
+          }
+        } else {
+          music.pause();
+          document.getElementById('music').textContent = '♫ Включить музыку';
+        }
+      });
+
+      // ======================================
+      // АНИМАЦИЯ
+      // ======================================
+
+      const clock = new THREE.Clock();
+
+      let elapsed = 0;
+
+      let lastAutoFirework = 0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        const delta = Math.min(clock.getDelta(), 0.04);
+
+        elapsed += delta;
+
+        // Вращение ели
+
+        if (!dragging) {
+          targetRotation += delta * 0.12;
+        }
+
+        tree.rotation.y += (targetRotation - tree.rotation.y) * 0.04;
+
+        // Лёгкое движение подарков
+
+        gifts.forEach((gift, i) => {
+          gift.rotation.y = Math.sin(elapsed * 0.7 + i) * 0.04;
+        });
+
+        // Звёздное небо
+
+        stars.rotation.y = Math.sin(elapsed * 0.04) * 0.02;
+
+        // Снег
+
+        const positions = snow.geometry.attributes.position.array;
+
+        for (let i = 0; i < snowCount; i++) {
+          positions[i * 3 + 1] -= snowSpeeds[i] * delta;
+
+          positions[i * 3] += Math.sin(elapsed + i * 0.1) * delta * 0.25;
+
+          if (positions[i * 3 + 1] < -1) {
+            positions[i * 3 + 1] = 22;
+
+            positions[i * 3] = (Math.random() - 0.5) * 35;
+          }
+        }
+
+        snow.geometry.attributes.position.needsUpdate = true;
+
+        // Автоматические салюты
+
+        if (elapsed - lastAutoFirework > 4.5) {
+          createFirework(
+            new THREE.Vector3(
+              (Math.random() - 0.5) * 12,
+              6 + Math.random() * 5,
+              -4,
+            ),
+          );
+
+          lastAutoFirework = elapsed;
+        }
+
+        updateFireworks(delta);
+
+        // Камера
+
+        camera.position.y = 4.5 + Math.sin(elapsed * 0.3) * 0.12;
+
+        camera.lookAt(0, 4, 0);
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+      // ======================================
+      // АДАПТИВНОСТЬ
+      // ======================================
+
+      function resize() {
+        camera.aspect = innerWidth / innerHeight;
+
+        if (innerWidth < 600) {
+          camera.position.z = 23;
+        } else {
+          camera.position.z = 19;
+        }
+
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(innerWidth, innerHeight);
+
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      }
+
+      addEventListener('resize', resize);
+
+      resize();
+    </script>
+  </body>
+</html>
